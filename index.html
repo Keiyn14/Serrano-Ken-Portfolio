@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ken Miles | Developer and Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+@font-face{font-family:"Num";src:local("Arial"),local("Helvetica Neue"),local("Helvetica"),local("Segoe UI"),local("Roboto");font-weight:700;unicode-range:U+30-39}
+:root{--sky:#7ec8f0;--sky2:#d6f1fc;--grass:#69b043;--grass-d:#4a8a2c;--wood:#a8692f;--wood-d:#5a3316;--wood-l:#d19a54;--parch:#f8e1a0;--card:#fdf0c4;--ink:#3a210f;--mut:#7a5a35;--red:#c8352b;--cloud:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#1a2250;--sky2:#34417e;--grass:#2f5a2e;--grass-d:#21401f;--parch:#ead08e;--card:#f3e0a8;--cloud:#1a2250;color-scheme:dark}}
+:root[data-theme="dark"]{--sky:#1a2250;--sky2:#34417e;--grass:#2f5a2e;--grass-d:#21401f;--parch:#ead08e;--card:#f3e0a8;--cloud:#1a2250;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#9bdcf5}body{margin:0;min-height:100%;background:transparent;color:var(--ink);font:400 1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.px,h1,h2,h3,.btn,nav a,.tbtn{font-family:"Num","Pixelify Sans","Trebuchet MS",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+.photo{width:min(17rem,44vw);aspect-ratio:4/5;border:6px solid var(--wood-d);box-shadow:inset 0 0 0 4px var(--wood),0 6px 0 rgba(0,0,0,.25);background:linear-gradient(165deg,#8fd0f2,#e9f7d4 70%,#9ccf6b);overflow:hidden;position:relative}
+.photo img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}
+.strip{background:#2b1a0c;border-bottom:4px solid var(--wood-d);color:#fff4d0}.strip .wrap{display:flex;justify-content:flex-end;align-items:center;gap:.8rem;padding-top:.3rem;padding-bottom:.3rem;font-weight:600;font-size:.9rem}.strip b{font:800 1.15rem/1 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#f4c430}.strip small{font-weight:400;opacity:.8}
+.old{display:inline-flex;align-items:center;gap:.9rem;background:#2b1a0c;border:4px solid var(--wood-d);box-shadow:inset 0 0 0 2px var(--wood);padding:.45rem 1rem;margin-top:.5rem}
+.count span{font-weight:600;color:#fff4d0}
+.count b{font:800 1.5rem/1 Inter,system-ui,sans-serif;letter-spacing:.2em;color:#f4c430}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.sky i{position:absolute;width:8px;height:8px;background:var(--cloud);box-shadow:8px 0 var(--cloud),16px 0 var(--cloud),24px 0 var(--cloud),32px 0 var(--cloud),8px -8px var(--cloud),16px -8px var(--cloud),24px -8px var(--cloud),-8px 8px var(--cloud),0 8px var(--cloud),8px 8px var(--cloud),16px 8px var(--cloud),24px 8px var(--cloud),32px 8px var(--cloud),40px 8px var(--cloud);opacity:.9}
+.sky i:nth-child(1){top:14%;left:8%}.sky i:nth-child(2){top:26%;left:68%;transform:scale(1.6)}.sky i:nth-child(3){top:8%;left:44%;transform:scale(.8)}
+:root[data-theme="dark"] .sky i,:root:not([data-theme="light"]) .sky i{--cloud:#fff}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .sky i{--cloud:#fff}}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header .wrap{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;padding-top:1rem;padding-bottom:1rem}
+.logo{font-size:1.15rem;font-weight:700;text-decoration:none;background:var(--wood);color:#fff4d0;padding:.35rem .8rem;border:4px solid var(--wood-d);box-shadow:inset 0 0 0 2px var(--wood-l)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem}
+nav a,.tbtn{font-size:1rem;font-weight:600;text-decoration:none;padding:.35rem .9rem;border:4px solid var(--wood-d);background:var(--wood-l);color:var(--ink);cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+nav a[aria-current="page"]{background:var(--parch);box-shadow:none}
+nav a:hover,.tbtn:hover{background:var(--parch)}
+.view{position:relative;display:none;margin:.5rem 0 2rem;padding:2rem 1.5rem 1.5rem;background:var(--parch);border:6px solid var(--wood-d);box-shadow:inset 0 0 0 4px var(--wood),inset 0 0 0 6px var(--wood-d),0 8px 0 rgba(0,0,0,.25)}
+.view.on{display:block}
+h1{font-size:clamp(1.7rem,5.4vw,2.8rem);line-height:1.1;margin:0 0 1rem;font-weight:700}
+h2{font-size:1.5rem;margin:2.75rem 0 1rem;font-weight:700;display:inline-block;background:var(--wood);color:#fff4d0;padding:.2rem 1rem;border:4px solid var(--wood-d);box-shadow:inset 0 0 0 2px var(--wood-l)}
+h3{font-size:1.3rem;margin:0 0 .4rem}
+p{margin:0 0 1rem;max-width:62ch}
+.mut{color:var(--mut)}.lead{font-size:1.1rem}
+.cur::after{content:"_";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
+.ava{width:min(15rem,40vw);aspect-ratio:20/22;border:6px solid var(--wood-d);box-shadow:inset 0 0 0 4px var(--wood),0 6px 0 rgba(0,0,0,.25);background:linear-gradient(#9fd8f2 0 60%,#7fbf55 60%)}
+.ava svg{display:block;width:100%;height:100%}
+.eye{animation:eb 4s steps(1) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes eb{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.sel{display:grid;gap:1.25rem;grid-template-columns:1fr 1fr;margin-top:2rem}
+.pick{display:block;text-decoration:none;background:var(--card);border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-l),0 6px 0 rgba(0,0,0,.25);padding:1.25rem 1.25rem .75rem;transition:transform .1s}
+.pick:hover,.pick:focus-visible{transform:translateY(4px)}
+.pick .px{display:block;font-size:1.4rem;font-weight:700;margin-bottom:.4rem}
+.go{color:var(--red);font-weight:700}
+.win{background:var(--card);border:4px solid var(--wood-d);box-shadow:0 6px 0 rgba(0,0,0,.2);margin-bottom:2rem}
+.bar{display:flex;justify-content:space-between;gap:1rem;background:var(--wood);color:#fff4d0;padding:.4rem .9rem;font-weight:600;border-bottom:4px solid var(--wood-d)}
+.body{padding:1.25rem 1.25rem .5rem}
+.screen{border:4px solid var(--wood-d);background:repeating-conic-gradient(#8fcf62 0 25%,#7dbd52 0 50%) 0 0/16px 16px;padding:1rem;margin-bottom:1rem}
+.screen .in{background:var(--parch);border:3px solid var(--wood-d);padding:.75rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.75rem;text-align:center}
+.stats b{display:block;font:800 1.9rem Inter,system-ui,sans-serif;line-height:1.1}.stats span{font-size:.85rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:500;background:var(--parch);border:3px solid var(--wood-d);padding:.1rem .6rem;margin:0 .4rem .5rem 0}
+.tag.f{background:var(--wood-l)}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--card);border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-l);padding:1.25rem 1.25rem .5rem}
+.stat{display:block;font:800 1.9rem Inter,system-ui,sans-serif;line-height:1.1;margin:.1rem 0 .6rem}
+.quest{border:4px solid var(--wood-d);background:var(--card);margin-bottom:1rem}
+.quest summary{cursor:pointer;padding:.7rem 1rem;display:flex;gap:.75rem;justify-content:space-between;align-items:center;list-style:none}
+.quest summary::-webkit-details-marker{display:none}
+.quest summary b{font:700 1.15rem "Num","Pixelify Sans",sans-serif}
+.quest summary::after{content:"+";font:700 1.4rem "Pixelify Sans",sans-serif}
+.quest[open] summary::after{content:"–"}
+.quest .qb{padding:.8rem 1rem .1rem;border-top:3px dashed var(--wood)}
+.done{font:700 .8rem "Pixelify Sans",sans-serif;background:var(--grass);color:#fff;padding:.1rem .5rem;border:2px solid var(--grass-d);white-space:nowrap}
+.loot::before{content:"★ ";color:var(--red)}.loot{font-weight:600}
+.ach{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.ach div{border:3px solid var(--wood-d);padding:.8rem 1rem;background:var(--card)}
+.ach b{display:block;font:700 1.1rem "Num","Pixelify Sans",sans-serif}.ach span{font-size:.9rem;color:var(--mut)}
+.board{width:100%;border-collapse:collapse}
+.board th,.board td{border-bottom:3px dashed var(--wood);padding:.45rem .4rem;text-align:left}
+.board th{font:700 1.05rem "Pixelify Sans",sans-serif}
+.scroll{overflow-x:auto}
+.show{position:relative}.show video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;border:3px solid var(--wood-d);background:#000}.show video.on{opacity:1}
+.bgs{position:fixed;inset:0;z-index:-3}.bgs i{position:absolute;inset:0;opacity:0;transition:opacity 3s}.bgs i.on{opacity:1}
+.bgs i:nth-child(1){background:linear-gradient(#9bdcf5,#f3d9e6 60%,#b7e08a)}.bgs i:nth-child(2){background:linear-gradient(#4fb8f2,#bfe9fb 60%,#7cc34a)}
+.bgs i:nth-child(3){background:linear-gradient(#f0a95a,#fbe0a8 60%,#c98a3d)}.bgs i:nth-child(4){background:linear-gradient(#a9bfd9,#eef4fa 60%,#f4f8fc)}
+.bgs::after{content:"";position:absolute;inset:0;background:rgba(10,15,50,.6);opacity:0;transition:opacity .6s}
+:root[data-theme="dark"] .bgs::after{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgs::after{opacity:1}}
+.fx{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.p{position:absolute;top:0;background:var(--pc,#fff);animation:fall linear infinite}
+.summer .p{animation-name:rise;top:auto;bottom:0}
+@keyframes fall{from{transform:translate(0,-10vh)}to{transform:translate(50px,110vh)}}
+@keyframes rise{from{transform:translate(0,10vh);opacity:0}30%{opacity:1}to{transform:translate(30px,-110vh);opacity:0}}
+.ba{position:relative;aspect-ratio:1;border:4px solid var(--wood-d);box-shadow:0 6px 0 rgba(0,0,0,.2);overflow:hidden;background:#fff}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba .a{clip-path:inset(0 0 0 50%);object-position:50% 22%}.vid video{display:block;width:100%;height:auto;border:3px solid var(--wood-d);background:#000;cursor:pointer}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;box-shadow:0 0 0 1px #000;pointer-events:none}
+.ba input{position:absolute;left:5%;width:90%;bottom:.6rem;margin:0;z-index:2;accent-color:var(--grass-d)}
+.ba em{position:absolute;top:.5rem;font:700 .8rem "Num","Pixelify Sans",sans-serif;background:var(--wood-d);color:#fff4d0;padding:.1rem .5rem;font-style:normal;z-index:2}
+.modal{position:fixed;inset:0;z-index:55;display:none;place-items:center;background:rgba(30,15,0,.75);padding:1rem;overflow:auto}.modal.on{display:grid}
+.mbox{background:var(--parch);border:6px solid var(--wood-d);box-shadow:inset 0 0 0 4px var(--wood);padding:1.25rem 1.5rem;max-width:34rem;max-height:90vh;overflow:auto}
+.mbox h3{margin:1rem 0 .3rem}.mbox h2{margin-top:0}
+button.btn{cursor:pointer}
+.tq{background:var(--card);border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-l);padding:1.25rem 1.5rem;min-height:9rem}
+.tq blockquote{margin:0 0 .6rem;font-size:1.15rem;font-weight:500}.tq .en{color:var(--mut);font-style:italic}
+.deco{position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 80px);pointer-events:none;image-rendering:pixelated;z-index:0}
+.view>*:not(.deco){position:relative;z-index:1}
+body{overflow-x:clip}
+.certs{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}.certs figure{margin:0}
+.certs button{display:block;width:100%;padding:0;border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-l),0 6px 0 rgba(0,0,0,.25);background:var(--wood);cursor:zoom-in}
+.certs img{display:block;width:100%;height:auto}.certs figcaption{font-size:.9rem;margin-top:.6rem}
+.ct-head{display:flex;gap:1.25rem;align-items:center;margin-bottom:1.25rem}.mb{width:64px;height:64px;flex:none;image-rendering:pixelated}
+.ct-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-bottom:1.25rem}
+.ct-card{background:var(--card);border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-l),0 5px 0 rgba(0,0,0,.2);padding:.8rem 1rem .9rem;display:flex;flex-direction:column;gap:.2rem;transition:transform .1s}.ct-card:hover{transform:translateY(-3px)}
+.ct-card>span:first-child{font-size:1.5rem;line-height:1}.ct-card b{font:700 1.15rem "Num","Pixelify Sans",sans-serif}.ct-card a{word-break:break-all;font-weight:500}
+.ct-card .cp{align-self:flex-start;margin-top:.3rem;font:600 .9rem Inter,sans-serif;padding:.15rem .7rem;border:3px solid var(--wood-d);background:var(--wood-l);color:var(--ink);cursor:pointer}.ct-card .cp:hover{background:var(--parch)}
+@media (max-width:640px){.ct-head{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.ct-card{transition:none}}
+.fbar{margin:0 0 1.1rem}.fbar button{margin:0 .5rem .6rem 0}.fbar .on{background:var(--grass);color:#fff;border-color:var(--grass-d)}
+.shot{display:block;width:100%;height:auto;border:3px solid var(--wood-d);background:#000}
+.gal{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.gal figure{margin:0}
+.gal button{display:block;width:100%;padding:0;border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-l),0 6px 0 rgba(0,0,0,.25);background:var(--wood);cursor:zoom-in}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{font-size:.9rem;margin-top:.6rem}
+#lb{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(20,10,0,.88);padding:1rem;cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border:6px solid var(--wood-d)}
+ul{padding-left:1.2rem;margin:.25rem 0 1rem}li{margin-bottom:.3rem}
+.btn{display:inline-block;font-size:1.05rem;font-weight:700;text-decoration:none;border:4px solid var(--grass-d);padding:.45rem 1.1rem;background:var(--grass);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 4px 0 rgba(0,0,0,.25);margin:0 .75rem .9rem 0}
+.btn:hover{transform:translateY(2px)}
+.btn.o{background:var(--wood-l);border-color:var(--wood-d);color:var(--ink)}
+.row{margin:1.25rem 0 0}
+footer{margin-top:1rem;background:var(--grass);border-top:8px solid var(--grass-d);background-image:radial-gradient(var(--grass-d) 2px,transparent 2px);background-size:16px 16px}
+footer .wrap{padding-top:2rem;padding-bottom:2.5rem}
+footer .box{background:var(--parch);border:6px solid var(--wood-d);box-shadow:inset 0 0 0 4px var(--wood);padding:1.75rem 1.5rem 1rem}
+footer h2{margin-top:0}
+#boot{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:linear-gradient(#7ec8f0 0 60%,#69b043 60%);cursor:pointer;text-align:center;padding:1rem}
+#boot.on{display:grid}
+#boot .sign{background:var(--wood);border:8px solid var(--wood-d);box-shadow:inset 0 0 0 4px var(--wood-l);padding:1.5rem 1.75rem;color:#fff4d0}
+#boot h1{margin:0 0 .5rem;font-size:clamp(1.8rem,7vw,3.2rem);text-shadow:3px 3px 0 var(--wood-d)}
+#boot p{margin:0 auto;font-size:1.2rem;animation:bl 1.2s steps(1) infinite}
+@media (max-width:640px){.sel{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.photo{width:13rem}.view{padding:1.5rem 1rem 1rem}}
+@media (prefers-reduced-motion:reduce){.cur::after,.eye,#boot p{animation:none}.pick,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div id="lb" role="dialog" aria-label="Enlarged design"><img alt=""></div>
+<div class="bgs" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><div class="fx" id="fx" aria-hidden="true"></div>
+<div id="cs" class="modal" role="dialog" aria-modal="true" aria-label="How I built it"><div class="mbox"><h2 class="px" id="ct"></h2><div id="cb"></div><button type="button" class="btn" id="cx">Close</button></div></div>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="boot" role="dialog" aria-label="Title screen"><div class="sign"><h1 class="px">Ken Miles</h1><div class="px" style="font-size:1.15rem;margin-bottom:1rem">Developer · Graphic Designer</div><p class="px">Click or press any key to enter (music starts)</p></div></div>
+<div class="strip"><div class="wrap"><span id="se" style="margin-right:auto">Spring</span><span>Visitors</span><b id="vc">000000</b><small id="vn"></small></div></div>
+<header><div class="wrap">
+<a class="logo px" href="#start">Ken Miles</a>
+<nav aria-label="Main">
+<a href="#start" data-v="start">Home</a><a href="#dev" data-v="dev">Developer</a><a href="#design" data-v="design">Designer</a><a href="#contact">Contact</a>
+<button class="tbtn" id="theme" type="button" aria-label="Switch between day and night">☀/☾</button><button class="tbtn" id="snd" type="button" aria-pressed="false" aria-label="Turn sound effects off">🔊</button><button class="tbtn" id="mus" type="button" aria-pressed="true" aria-label="Turn music off">🎵 On</button>
+</nav></div></header>
+
+<main class="wrap">
+<section class="view" id="v-start" aria-labelledby="t-start">
+<div class="hero">
+<div class="photo"><img src="assets/img-01.jpg" alt="Kenneth Miles Serrano" width="640" height="800"></div>
+<div>
+<p class="px mut" style="font-size:1.1rem">Hello, I’m</p>
+<p style="margin:0 0 .6rem"><span class="tag" style="background:var(--grass);color:#fff;border-color:var(--grass-d);font-weight:600">● Open to work</span></p>
+<h1 class="px cur" id="t-start">Kenneth Miles Serrano</h1>
+<p class="px" style="font-size:clamp(1.15rem,3.4vw,1.5rem);margin:0 0 .25rem">Junior web developer and graphic designer</p>
+<p class="mut" style="margin-bottom:.9rem">Open to work in Albay, Bicol and remote</p>
+<p class="lead">Computer Science graduate from Albay. I build useful software and design apparel for a shop that has served 500+ teams. Choose a path to see my work.</p>
+<p><a class="btn" href="assets/Ken_Miles_Resume.pdf" target="_blank" rel="noopener">View résumé (PDF)</a></p>
+</div></div>
+<div class="sel">
+<a class="pick" href="#dev"><span class="px">Developer</span><p>A live business website, a production app in use at Sublimo, and a capstone ledger system, built with AI tools and understood line by line.</p><span class="px go">View work ▶</span></a>
+<a class="pick" href="#design"><span class="px">Designer</span><p>Jerseys, polos, mockups and social content for Sublimo Apparel.</p><span class="px go">View work ▶</span></a>
+</div>
+<h2 class="px">Experience</h2>
+<div id="q-dev"></div>
+<h2 class="px">Customer feedback</h2>
+<div class="tq" id="tq" aria-live="off"><blockquote id="tt"></blockquote><p class="en" id="te"></p><p class="mut" style="margin:0">Messages from Sublimo customers</p></div>
+<p style="margin-top:.9rem"><button type="button" class="btn o" id="tp" aria-label="Previous feedback">◀</button><button type="button" class="btn o" id="tn" aria-label="Next feedback">▶</button></p>
+<h2 class="px">Certifications</h2>
+<p class="mut">Tap a certificate to see it larger.</p>
+<div class="certs">
+<figure><button type="button" data-z><img src="assets/img-02.jpg" alt="Bachelor of Science in Computer Science diploma from Amando Cope College, awarded to Kenneth Miles Armenta Serrano"></button><figcaption><b>Bachelor of Science in Computer Science</b><br>Amando Cope College · 2026</figcaption></figure>
+<figure><button type="button" data-z><img src="assets/img-03.jpg" alt="TESDA National Certificate II in Computer Systems Servicing awarded to Kenneth Miles A. Serrano. Certificate numbers are blurred."></button><figcaption><b>Computer Systems Servicing NC II</b><br>TESDA · issued April 12, 2024 · valid until April 11, 2029</figcaption></figure>
+<figure><button type="button" data-z><img src="assets/img-04.jpg" alt="Certificate of Completion for 240 hours of On the Job Training at the Bicol University Research and Development Management Division, February 4 to May 7, 2026"></button><figcaption><b>On the Job Training, 240 hours</b><br>Bicol University · Research and Development Management Division · Feb to May 2026</figcaption></figure>
+<figure><button type="button" data-z><img src="assets/img-05.jpg" alt="Certificate of Participation: Understanding Digital Citizenship and Rights, Bicol University, March 11, 2025"></button><figcaption><b>Understanding Digital Citizenship and Rights</b><br>Bicol University EDTalk Series · March 11, 2025 · online</figcaption></figure>
+</div>
+</section>
+
+<section class="view" id="v-dev" aria-labelledby="t-dev">
+<p class="px mut" style="font-size:1.1rem">Developer portfolio</p>
+<h1 class="px" id="t-dev">I build tools that solve real problems</h1>
+<p class="lead">I’m a Computer Science graduate (2026), majoring in Web Design and Development. I use AI to build faster, but I choose the solution, read the code and fix what breaks. Ask me how any project works.</p>
+<div class="row"><a class="btn" href="#contact">Hire me</a><a class="btn o" href="https://github.com/Keiyn14" target="_blank" rel="noopener">GitHub profile</a></div>
+
+<h2 class="px">Projects</h2>
+<div class="win"><div class="bar px"><span>Sublimo website</span><span>Live</span></div><div class="body">
+<div class="screen"><div class="show" id="show"><img class="shot" src="assets/img-06.jpg" alt="Sublimo website home page: Design it. Print it. Wear it."></div><p class="mut" style="font-size:.85rem;margin:.5rem 0 0">Scroll recordings of the live site.</p><div class="in" style="margin-top:.75rem"><div class="stats"><div><b>500+</b><span>Teams served</span></div><div><b>8</b><span>Fabrics</span></div><div><b>5–7</b><span>Days standard</span></div><div><b>1–4</b><span>Days rush</span></div></div></div></div>
+<h3 class="px">Sublimo website</h3>
+<p>The online shop front for a custom sublimation apparel business in Tabaco City. Customers see real team photos, find prices and turnaround in the FAQ, and start an order on Messenger.</p>
+<ul><li>Problem: customers asked the same questions again and again in chat.</li><li>Built: a responsive site with order info, FAQ and team photo galleries.</li><li>Hosted free on GitHub Pages and live today.</li></ul>
+<span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span>
+<p><a class="btn" href="https://sublimo-apparel.github.io/sublimo-website/" target="_blank" rel="noopener">Visit live site</a><button type="button" class="btn o" data-cs="s">How I built it</button></p>
+</div></div>
+
+<div class="win"><div class="bar px"><span>Sublimo management app</span><span>In use</span></div><div class="body">
+<div class="screen vid"><video id="av" src="assets/sublimo-app.mp4" poster="assets/img-07.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the Sublimo management app. Numbers are blurred for privacy."></video></div>
+<p class="mut" style="font-size:.85rem;margin:-.25rem 0 1rem">Screen recording. Business figures are blurred for privacy.</p>
+<h3 class="px">Sublimo management app</h3>
+<p>A desktop app I built to run production at Sublimo Apparel. It replaces scattered chats and notes with one place to track every job, from design to delivery.</p>
+<ul><li>Dashboard of overdue, due-today and ready-to-release jobs</li><li>Production flow board, job orders, quotations and clients</li><li>Invoices and payments, expenses, pricing, inventory and reports</li><li>Multi-user access on the local network, plus backup and restore</li></ul>
+<span class="tag">Windows app</span><span class="tag">Local network</span><span class="tag">In daily use</span>
+<p><button type="button" class="btn o" data-cs="a">How I built it</button></p>
+</div></div>
+
+<div class="win"><div class="bar px"><span>Registrar ledger system</span><span>Capstone</span></div><div class="body">
+<div class="screen vid"><video id="lv" src="assets/ledger-demo.mp4" poster="assets/img-08.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the Registrar Ledger System. All data shown is sample data."></video></div>
+<p class="mut" style="font-size:.85rem;margin:-.25rem 0 1rem">Screen recording with sample data.</p>
+<h3 class="px">Registrar ledger system</h3>
+<p>My capstone (thesis) project at Amando Cope College (2025): a web-based ledger for the registrar’s office. It is not publicly hosted. It runs on a local network, so staff on the same network can open it from any computer.</p>
+<ul><li>Problem: registrar records were handled by hand.</li><li>Built: a custom ledger designed around how the registrar works.</li><li>The demo uses sample data. The code is in a private repository. I can show it live or give access on request.</li></ul>
+<span class="tag">Web app</span><span class="tag">Local network</span><span class="tag">Capstone</span>
+<p><a class="btn o" href="mailto:serranokennethmiles@gmail.com?subject=Ledger%20system%20demo">Request a demo</a><button type="button" class="btn o" data-cs="l">How I built it</button></p>
+</div></div>
+
+<h2 class="px">Highlights</h2>
+<div class="ach">
+<div><b>★ Shipped to production</b><span>A website that real customers use.</span></div>
+<div><b>★ Built for real operations</b><span>A production management app used at Sublimo Apparel.</span></div>
+<div><b>★ Capstone project</b><span>A full registrar ledger system built as my thesis.</span></div>
+<div><b>★ Bridge builder</b><span>Design plus code, so the interface looks as good as it works.</span></div>
+<div><b>★ Data you can trust</b><span>Quality checks as a team lead and clerk.</span></div>
+</div>
+
+<h2 class="px">Skills</h2>
+<p><span class="tag f">JavaScript</span><span class="tag f">HTML and CSS</span><span class="tag f">PHP</span><span class="tag f">Laravel</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">.NET</span><span class="tag">Visual Basic</span><span class="tag">GitHub</span><span class="tag">AI-assisted development</span><span class="tag">Google Sheets</span></p>
+
+</section>
+
+<section class="view" id="v-design" aria-labelledby="t-design">
+<p class="px mut" style="font-size:1.1rem">Designer portfolio</p>
+<h1 class="px" id="t-design">Designs that get printed, worn and shared</h1>
+<p class="lead">I design sublimation apparel for Sublimo, a working production shop: jerseys, polos, shirts and patterns. I also make the mockups, Facebook posts and short videos that sell them.</p>
+<div class="row"><a class="btn" href="#contact">Work with me</a><a class="btn o" href="https://www.facebook.com/sublimoph" target="_blank" rel="noopener">See my designs on Facebook</a></div>
+
+<h2 class="px">Results</h2>
+<div class="grid">
+<div class="card"><span class="stat">500 → 2.4k</span><p>Organic followers gained through content I created for Sublimo.</p></div>
+<div class="card"><span class="stat">500+</span><p>Teams the shop has served, from schools to hospitals and clubs.</p></div>
+<div class="card"><span class="stat">FB + IG</span><p>Ran both pages: ads, posts and short videos.</p></div>
+</div>
+
+<h2 class="px">Featured designs</h2>
+<p class="mut">Tap a design to see it larger.</p>
+<div class="gal">
+<figure><button type="button" data-z><img src="assets/img-09.jpg" alt="Tabaco College basketball jersey design in yellow and blue"></button><figcaption><b>Tabaco College jersey</b><br>Full-sublimation basketball jersey</figcaption></figure>
+<figure><button type="button" data-z><img src="assets/img-10.jpg" alt="National Teacher’s Month polo shirt design, front and back, with green leaves"></button><figcaption><b>National Teacher’s Month polo</b><br>Front and back mockup</figcaption></figure>
+<figure><button type="button" data-z><img src="assets/img-11.jpg" alt="Social media post for alternative school uniforms"></button><figcaption><b>Alternative uniforms post</b><br>Facebook promo for classroom personnel uniforms</figcaption></figure>
+<figure><button type="button" data-z><img src="assets/img-12.jpg" alt="Green Lakandangal zip jerseys with snake artwork, packed for delivery"></button><figcaption><b>Lakandangal zip jerseys</b><br>Printed, packed and ready for delivery</figcaption></figure>
+<figure><button type="button" data-z><img src="assets/img-13.jpg" alt="Customer showcase post for Amando Cope College Psychology team"></button><figcaption><b>Customer showcase post</b><br>Team photo post for Amando Cope College</figcaption></figure>
+</div>
+<p><a class="btn" href="https://www.facebook.com/sublimoph" target="_blank" rel="noopener">See more on Facebook</a></p>
+
+
+<h2 class="px">From digital design to printed result</h2>
+<p class="mut">Drag the slider to compare my digital design with the finished, printed apparel.</p>
+<div class="grid">
+<div><div class="ba" data-i="0"><img alt="Digital design of the Tabaco College jersey"><img class="a" src="assets/img-14.jpg" alt="Printed Tabaco College jerseys"><em style="left:.5rem">Digital design</em><em style="right:.5rem">Printed</em><input type="range" min="0" max="100" value="50" aria-label="Compare layout and final print"></div><p class="mut" style="margin-top:.6rem">Tabaco College jersey</p></div>
+<div><div class="ba" data-i="1"><img alt="Digital design of the National Teacher’s Month polo"><img class="a" src="assets/img-15.jpg" alt="Printed National Teacher’s Month polos"><em style="left:.5rem">Digital design</em><em style="right:.5rem">Printed</em><input type="range" min="0" max="100" value="50" aria-label="Compare layout and final print"></div><p class="mut" style="margin-top:.6rem">National Teacher’s Month polo</p></div>
+</div>
+<h2 class="px">What I design</h2>
+<div class="ach">
+<div><b>Apparel layouts</b><span>Full-sublimation jerseys, polos, singlets, warmers and long sleeves.</span></div>
+<div><b>Mockups</b><span>Print-ready previews that clients approve before production.</span></div>
+<div><b>Printable patterns</b><span>All-over patterns for sublimation printing.</span></div>
+<div><b>Social content</b><span>Facebook posts, ads, and early reels I edited myself.</span></div>
+<div><b>Publication layout</b><span>Cover and pages of a Bicol University Research and Extension Manual (2025).</span></div>
+<div><b>Production know-how</b><span>As a developer I understand templates and file specs, so files print right the first time.</span></div>
+</div>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap"><div class="box">
+<div class="ct-head"><svg class="mb" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="9" width="2" height="7" fill="#5a3316"/><rect x="2" y="2" width="12" height="7" fill="#c8352b"/><rect x="2" y="2" width="12" height="1" fill="#e8665b"/><rect x="2" y="8" width="12" height="1" fill="#8a2018"/><rect x="4" y="5" width="8" height="2" fill="#7a1a12"/><rect x="5" y="4" width="6" height="1" fill="#fff4d0"/><rect x="12" y="0" width="1" height="3" fill="#f4c430"/><rect x="12" y="0" width="3" height="2" fill="#f4c430"/></svg>
+<div><h2 class="px" style="margin:0 0 .5rem">Let’s work together</h2><p style="margin:0"><span class="tag" style="background:var(--grass);color:#fff;border-color:var(--grass-d);font-weight:600">● Open to work</span> Developer roles, design roles and freelance projects.</p></div></div>
+<div class="ct-grid">
+<div class="ct-card"><span aria-hidden="true">✉️</span><b>Email</b><a href="mailto:serranokennethmiles@gmail.com">serranokennethmiles@gmail.com</a><button type="button" class="cp" data-copy="serranokennethmiles@gmail.com">Copy</button></div>
+<div class="ct-card"><span aria-hidden="true">📞</span><b>Phone</b><a href="tel:+639202295703">+63 920 229 5703</a><button type="button" class="cp" data-copy="+63 920 229 5703">Copy</button></div>
+<div class="ct-card"><span aria-hidden="true">💻</span><b>GitHub</b><a href="https://github.com/Keiyn14" target="_blank" rel="noopener">github.com/Keiyn14</a><span class="mut" style="font-size:.85rem">See my code</span></div>
+<div class="ct-card"><span aria-hidden="true">🔗</span><b>LinkedIn</b><a href="https://www.linkedin.com/in/kenneth-miles-serrano/" target="_blank" rel="noopener">linkedin.com/in/kenneth-miles-serrano</a><span class="mut" style="font-size:.85rem">Connect with me</span></div>
+<div class="ct-card"><span aria-hidden="true">📄</span><b>Résumé</b><a href="assets/Ken_Miles_Resume.pdf" target="_blank" rel="noopener">View or save the PDF</a><span class="mut" style="font-size:.85rem">One page</span></div>
+<div class="ct-card"><span aria-hidden="true">📍</span><b>Based in</b><span>Province of Albay, Philippines</span><span class="mut" style="font-size:.85rem">Open to remote work</span></div>
+</div>
+<p style="margin:0 0 .5rem"><b>I can help with</b></p>
+<p><span class="tag f">Websites and web apps</span><span class="tag f">Desktop apps</span><span class="tag f">Jersey and apparel design</span><span class="tag f">Social media graphics and video</span></p>
+<p style="margin:.5rem 0 0"><a class="btn" href="mailto:serranokennethmiles@gmail.com?subject=Hello%20Ken">Send me an email</a></p>
+</div></div></footer>
+
+<script>
+(function(){
+
+var quests=[
+["Sublimo Apparel","Graphic Designer and Video Editor","Apparel graphics, short-form videos and digital ads. Managed Facebook and Instagram.","Grew followers from 500 to 2.4k"],
+["Rainmaker Games","Team Lead and Data Entry VA","Assigned daily tasks and ran remote operations for 5 to 10 people. Did final quality checks.","Onboarded 5 to 10 hires with Google Sheets"],
+["Extendedline Credit Corporation","Assistant Clerk Intern","Managed sensitive records for up to 10 clients and coordinated secure documents across departments.","Strict attention to detail"],
+["Albay Bulkans · PRFU","Tag Rugby Coach","Coached 40+ youth athletes aged 13 to 15 in rugby fundamentals and teamwork.","Respect, discipline and integrity"],
+["Amando Cope College","Bachelor of Computer Science, 2026","Major in Web Design and Development. Student Council Officer (2024). Computer Servicing NCII from TESDA (2024).","Degree unlocked"]];
+document.getElementById("q-dev").innerHTML=quests.map(function(q,i){return '<details class="quest"'+(i===0?' open':'')+'><summary><span><b>'+q[0]+'</b><br><span class="mut">'+q[1]+'</span></span></summary><div class="qb"><p>'+q[2]+'</p><p class="loot">'+q[3]+'</p></div></details>'}).join("");
+
+var dcS=0,dcX,MP=[{l:"#5d9a3e",ll:"#8fd35f"},{l:"#3f8a3a",ll:"#7acb4f"},{l:"#8a6a2a",ll:"#c49a3a"},{l:"#6a8a7a",ll:"#e6f2f5"}];
+function dcR(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dt(x,y,c){dcX.fillStyle=c;dcX.fillRect(Math.floor(x),Math.floor(y),1,1)}
+function dk(x,y,r,c){for(var a=-r;a<=r;a++)for(var b=-r;b<=r;b++)if(a*a+b*b<=r*r+.6)dt(x+a,y+b,c)}
+function dl(x0,y0,x1,y1,r,c){var n=Math.ceil(Math.hypot(x1-x0,y1-y0)*2)+1;for(var i=0;i<=n;i++){var t=i/n;dk(x0+(x1-x0)*t,y0+(y1-y0)*t,r,c)}}
+function dm(x,y,R,p){for(var i=0;i<16;i++)dt(x+(R()-.5)*7,y+(R()-.5)*4,R()<.5?p.l:p.ll)}
+function dmu(x,y){dcX.fillStyle="#e8dcc0";dcX.fillRect(Math.round(x),Math.round(y),2,3);for(var a=-3;a<=3;a++)for(var b=-3;b<=0;b++)if(a*a+b*b<=10)dt(x+1+a,y+b,(a*a+b*b>7)?"#3a1a10":"#b8512f");dt(x-1,y-2,"#fff");dt(x+2,y-1,"#fff")}
+function dleaf(x,y,ang,len,p){var ca=Math.cos(ang),sa=Math.sin(ang);for(var pass=0;pass<2;pass++){var L=len+(pass?0:1.8),W=len*.36+(pass?0:1.1),o=pass?0:-.9;for(var u=o;u<=L+o;u+=.5){var w=Math.sin(Math.PI*(u-o)/L)*W;for(var v=-w;v<=w;v+=.5)dt(x+ca*u-sa*v,y+sa*u+ca*v,pass?(v<0?p.ll:p.l):"#1b2a1c")}}for(var u=1;u<len*.8;u++)dt(x+ca*u,y+sa*u,"#1b2a1c")}
+function droot(sx,sy,dx,dy,len,amp,seed,p,sc){var R=dcR(seed),ph=R()*6,per=24+R()*10,pts=[],n=Math.floor(len);
+for(var s=0;s<=n;s++){var t=s/n,off=amp*Math.sin(s/per*6.283+ph)*(1-t*.3);pts.push({x:sx+dx*s-dy*off,y:sy+dy*s+dx*off,t:t,r:Math.max(.6,3*sc*(1-t)+.5)})}
+pts.forEach(function(q){dk(q.x,q.y,q.r+1,"#2e1c0d")});pts.forEach(function(q){dk(q.x,q.y,q.r,"#7a5230")});pts.forEach(function(q){if(q.r>1.6)dt(q.x-1,q.y-1,"#a67a4a")});
+var side=1,k=0;for(var s=5;s<n-2;s+=Math.round(7+R()*3)){var q=pts[s],q2=pts[Math.min(n,s+2)],a=Math.atan2(q2.y-q.y,q2.x-q.x)+side*(.7+R()*.4),m=8+R()*8,x=q.x,y=q.y;
+for(var i=0;i<m;i++){a+=side*.06;x+=Math.cos(a);y+=Math.sin(a);dt(x,y,"#2e1c0d");dt(x+1,y,"#7a5230")}
+if(k%2===0)dm(q.x,q.y-1,R,p);if(k%3===1)dleaf(q.x,q.y,Math.atan2(q2.y-q.y,q2.x-q.x)+side*1.0,5*sc+2,p);side=-side;k++}
+var q=pts[Math.floor(n*.62)];dmu(q.x+3*dy,q.y-4);dm(sx+dx*3,sy+dy*3,R,p)}
+function dsm(f,len){var n=Math.max(2,Math.ceil(len*1.3)),a=[];for(var i=0;i<=n;i++)a.push(f(i/n));return a}
+function drp(pts,r,R){for(var i=0;i<pts.length;i++){var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],tx=b.x-a.x,ty=b.y-a.y,m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;var nx=-ty,ny=tx;
+for(var v=-r;v<=r;v+=.5){var c;if(Math.abs(v)>=r-.5)c="#2b261d";else{var ph=((i*.75+v*1.1)%4+4)%4;c=ph<1.3?"#c2b9a4":ph<2.6?"#9c937e":"#6d6553"}dt(pts[i].x+nx*v,pts[i].y+ny*v,c)}
+if(R()<.1)dt(pts[i].x+nx*(r+1),pts[i].y+ny*(r+1),"#b4ab98")}}
+function dtie(x,y0,y1,w){for(var y=y0;y<=y1;y++){for(var k=-w;k<=w;k++)dt(x+k,y,Math.abs(k)===w?"#3a3326":(y%2?"#ddd6c6":"#bdb59f"))}}
+function dhook(x,y){dt(x,y,"#23262d");dt(x+1,y,"#8a909b")}
+function dswag(xa,xb,y0,sag,r,R){var f=function(t){return{x:xa+(xb-xa)*t,y:y0+4+sag*4*t*(1-t)}};drp(dsm(f,xb-xa+sag),r,R);return[xa,xb]}
+function dcRope(L,T,W,H,sc,S){var R=dcR(77),r=3*sc;
+var xs=[.36,.545,.73,.92].map(function(f){return L+W*f}),y0=T+H+1;
+for(var i=0;i<3;i++)dswag(xs[i],xs[i+1],y0,Math.min(10,(xs[i+1]-xs[i])*.2)*sc+2,r,R);
+xs.forEach(function(x){dhook(x,y0-1);dtie(x,y0,y0+4,1)});
+var P=[];dsm(function(t){return{x:L-2,y:T+34-t*36}},34).forEach(function(q){P.push(q)});
+dsm(function(t){return{x:L-2+t*4,y:T-2}},4).forEach(function(q){P.push(q)});
+dsm(function(t){return{x:L+2+t*(W*.32),y:T-2+Math.sin(t*9)*1.1}},W*.32).forEach(function(q){P.push(q)});
+drp(P,r,R);
+for(var k=0;k<5;k++){dt(L-2-r+R()*2*r,T+34+R()*3,"#b4ab98")}dtie(L-2,T+30,T+33,r);
+[[L-2,T+12],[L+W*.12,T-2],[L+W*.27,T-2]].forEach(function(q,i){if(i===0){for(var xx=q[0]-r-1;xx<=q[0]+r+1;xx++)for(var yy=q[1];yy<q[1]+3;yy++)dt(xx,yy,yy===q[1]+1?"#ddd6c6":"#3a3326")}else{dtie(q[0]-1,q[1]-r-1,q[1]+r+1,1)}})}
+function dcDraw(){var v=document.querySelector(".view.on");if(!v)return;var c=v.querySelector(".deco");if(!c){c=document.createElement("canvas");c.className="deco";c.setAttribute("aria-hidden","true");v.appendChild(c)}
+var S=innerWidth<640?2:3;c.width=Math.ceil((v.offsetWidth+48)/S);c.height=Math.ceil((v.offsetHeight+80)/S);dcX=c.getContext("2d");
+var o=24/S,W=v.offsetWidth/S,H=v.offsetHeight/S,b=1,sc=S===2?.8:1,p=MP[dcS],L=o,T=o;
+droot(L+b,T+H-b,0,-1,Math.min(H*.45,140),4,11,p,sc);droot(L+b,T+H-b,1,0,W*.28,3.5,23,p,sc*.8);droot(L+W-b,T+b,-1,0,W*.4,4,37,p,sc);droot(L+W-b,T+b,0,1,Math.min(H*.25,90),3.5,41,p,sc*.8);
+}
+var dcT;function dcSoon(){clearTimeout(dcT);dcT=setTimeout(dcDraw,120)}
+addEventListener("resize",dcSoon);if(window.ResizeObserver){var dro=new ResizeObserver(dcSoon);document.querySelectorAll(".view").forEach(function(v){dro.observe(v)})}
+var views=["start","dev","design"];
+function route(){var h=location.hash.slice(1);if(h==="contact"){document.getElementById("contact").scrollIntoView();return}
+if(views.indexOf(h)<0)h="start";
+views.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
+document.querySelectorAll("nav a[data-v]").forEach(function(a){if(a.dataset.v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+window.scrollTo(0,0);dcSoon()}
+window.addEventListener("hashchange",route);route();
+
+var root=document.documentElement;
+try{var s=localStorage.getItem("theme");if(s)root.setAttribute("data-theme",s)}catch(e){}
+document.getElementById("theme").addEventListener("click",function(){
+var a=root.getAttribute("data-theme");var dark=a?a==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+var n=dark?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}});
+
+(async function(){
+var el=document.getElementById("vc"),nt=document.getElementById("vn");
+function show(n){el.textContent=String(n).padStart(6,"0")}
+var mine=1;try{mine=(+localStorage.getItem("visits")||0)+1;localStorage.setItem("visits",mine)}catch(e){}
+show(mine);nt.textContent="Your visits on this device";
+if(!window.claude){try{var seenC=false;try{seenC=localStorage.getItem("counted2")==="1"}catch(e){}var ctl=new AbortController();setTimeout(function(){ctl.abort()},5000);var rr=await fetch("https://api.counterapi.dev/v1/keiyn14-portfolio/visits"+(seenC?"":"/up"),{signal:ctl.signal});var jj=await rr.json();if(jj&&typeof jj.count==="number"){show(jj.count);nt.textContent="Total visitors";try{localStorage.setItem("counted2","1")}catch(e){}}}catch(e){}return}
+try{var db=await Promise.race([claude.use("db"),new Promise(function(r){setTimeout(function(){r(null)},6000)})]);
+if(!db)return;
+var ref=db.doc("stats/visitors"),s=await ref.get(),n=s.exists?(+s.data().count||0):0,seen=false;
+try{seen=localStorage.getItem("counted")==="1"}catch(e){}
+if(!seen){n++;await ref.set({count:n});try{localStorage.setItem("counted","1")}catch(e){}}
+show(n);nt.textContent="Total visitors"}catch(e){}
+})();
+var VIDS=["assets/site1.mp4","assets/site2.mp4","assets/site3.mp4","assets/site4.mp4","assets/site5.mp4"];
+var sh=document.getElementById("show");
+if(sh&&VIDS.length&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+var vs=VIDS.map(function(u){var v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="none";v.src=u;v.setAttribute("aria-hidden","true");sh.appendChild(v);return v}),cur=-1,act=false;
+function go(i){var p=vs[cur];cur=i;var v=vs[i];v.currentTime=0;v.classList.add("on");var r=v.play();if(r&&r.catch)r.catch(function(){});vs[(i+1)%vs.length].preload="auto";
+if(p&&p!==v)setTimeout(function(){if(cur!==vs.indexOf(p)){p.classList.remove("on");p.pause()}},950)}
+vs.forEach(function(v,i){v.addEventListener("ended",function(){if(act)go((i+1)%vs.length)})});
+function on(){act=true;if(cur<0)go(0);else vs[cur].play().catch(function(){})}
+function off(){act=false;if(cur>=0)vs[cur].pause()}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es[0].isIntersecting?on():off()},{threshold:.35}).observe(sh)}else on();
+}
+var SN=["Spring","Summer","Fall","Winter"],SC=[["#f6a9c8","#ffd1e3","#fff"],["#fff6a8","#ffe066","#fff"],["#d9731f","#b5481a","#e8a33b"],["#fff","#eaf3ff","#fff"]],snBg=document.querySelectorAll(".bgs i"),snFx=document.getElementById("fx"),snI=0,snP=[],snRed=matchMedia("(prefers-reduced-motion: reduce)").matches;
+for(var k=0;k<26;k++){var sp=document.createElement("span"),z=[6,8,10][k%3];sp.className="p";sp.style.cssText="left:"+(k*3.9)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(7+k%7*1.6)+"s;animation-delay:-"+(k%9*1.5)+"s";if(!snRed)snFx.appendChild(sp);snP.push(sp)}
+function season(n){snI=n;snBg.forEach(function(b,i){b.classList.toggle("on",i===n)});snFx.className="fx "+["spring","summer","fall","winter"][n];snP.forEach(function(p,i){p.style.setProperty("--pc",SC[n][i%3])});document.getElementById("se").textContent=SN[n];dcS=n;dcSoon()}
+season(0);if(!snRed)setInterval(function(){season((snI+1)%4)},10000);
+var CS={a:["Sublimo management app: how I built it","<h3>Problem</h3><p>A busy print shop has many jobs at once. Orders, due dates, payments and stock were spread across chats and notes, so things were easy to miss.</p><h3>What I built</h3><ul><li>A dashboard that flags overdue, due-today and ready-to-release jobs</li><li>A production flow board that follows each job through design, printing, heat press, sewing and packing</li><li>Job orders, quotations, clients, invoices and payments</li><li>Expenses, pricing, inventory and reports</li><li>User accounts, local-network access and backup and restore</li></ul><h3>Decisions</h3><ul><li>Runs locally, so the shop keeps working without relying on the internet</li><li>Backup reminders, so shop data is protected</li></ul>"],s:["Sublimo website: how I built it","<h3>Problem</h3><p>Customers asked the same questions again and again in chat: prices, fabrics, turnaround and how to order.</p><h3>What I built</h3><ul><li>Home, reviews, how to order, products and about pages</li><li>Price and fee tables, including bigger sizes and rush orders</li><li>English and Tagalog language switch</li><li>Team photos and customer reviews</li></ul><h3>Decisions</h3><ul><li>Hosted free on GitHub Pages, so it costs nothing to run</li><li>Orders start on Messenger, where customers already chat</li></ul>"],l:["Registrar ledger: how I built it","<h3>Problem</h3><p>Registrar records and payments were handled by hand, which is slow and easy to get wrong.</p><h3>What I built</h3><ul><li>Student records and enrollment</li><li>Payment processing and college remittance</li><li>Ledger summaries and reports</li><li>Audit logs that track transactions</li><li>User management with an administrator role</li><li>Dashboard with enrollment and payment charts</li></ul><h3>Decisions</h3><ul><li>Web-based, so it works on any computer with a browser</li><li>Runs on a local network, so several computers can use it without public hosting</li></ul><p class=\"mut\">Capstone (thesis) project, 2025.</p>"]};
+var cs=document.getElementById("cs");
+document.querySelectorAll("[data-cs]").forEach(function(b){b.addEventListener("click",function(){var c=CS[b.dataset.cs];document.getElementById("ct").textContent=c[0];document.getElementById("cb").innerHTML=c[1];cs.classList.add("on");document.getElementById("cx").focus()})});
+document.getElementById("cx").onclick=function(){cs.classList.remove("on")};cs.addEventListener("click",function(e){if(e.target===cs)cs.classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")cs.classList.remove("on")});
+var TQ=[["Thank you so much po. Nagustuhan po ng mga bata yung design and quality ng shirt. Salamat po, sa uulitin.","The kids liked the design and quality of the shirt. Thank you, and we’ll order again."],["Thank you po! Ang gandaaaaa ma’am. Quality check, 100%! Pati si color, buhay na buhay.","So beautiful! Quality check 100%, and the colors are really vivid."],["Nagustuhan po namin ma’am ang polo shirts.","We liked the polo shirts."]],tI=0,tHold=false;
+function tShow(n){tI=(n+TQ.length)%TQ.length;document.getElementById("tt").textContent="“"+TQ[tI][0]+"”";document.getElementById("te").textContent=TQ[tI][1]}
+tShow(0);document.getElementById("tn").onclick=function(){tShow(tI+1)};document.getElementById("tp").onclick=function(){tShow(tI-1)};
+var tq=document.getElementById("tq");["mouseenter","focusin"].forEach(function(e){tq.addEventListener(e,function(){tHold=true})});["mouseleave","focusout"].forEach(function(e){tq.addEventListener(e,function(){tHold=false})});
+if(!snRed)setInterval(function(){if(!tHold)tShow(tI+1)},7000);
+var av=document.getElementById("av");if(av){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!snRed){var p=av.play();if(p&&p.catch)p.catch(function(){})}else av.pause()},{threshold:.4}).observe(av);av.addEventListener("click",function(){av.paused?av.play():av.pause()})}
+var gimgs=document.querySelectorAll(".gal img");
+document.querySelectorAll(".ba").forEach(function(bx){var a=bx.querySelector(".a"),l=bx.querySelector("img:not(.a)"),g=gimgs[+bx.dataset.i];if(g)l.src=g.src;
+bx.querySelector("input").addEventListener("input",function(){a.style.clipPath="inset(0 0 0 "+this.value+"%)";bx.style.setProperty("--p",this.value+"%")})});
+var gk=["j","p","s","j","s"];document.querySelectorAll(".gal figure").forEach(function(f,i){f.dataset.k=gk[i]||"s"});
+document.querySelectorAll(".fbar button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".fbar button").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".gal figure").forEach(function(f){f.style.display=(b.dataset.f==="all"||f.dataset.k===b.dataset.f)?"":"none"})})});
+var snOn=true,snAc=null;try{snOn=localStorage.getItem("snd")!=="0"}catch(e){}
+function snBlip(f,d){if(!snOn)return;try{snAc=snAc||new (window.AudioContext||window.webkitAudioContext)();var o=snAc.createOscillator(),g=snAc.createGain(),t=snAc.currentTime;o.type="square";o.frequency.setValueAtTime(f,t);if(d)o.frequency.setValueAtTime(d,t+.07);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(snAc.destination);o.start(t);o.stop(t+.17)}catch(e){}}
+var snB=document.getElementById("snd");
+function snUI(){snB.textContent=snOn?"🔊":"🔇";snB.setAttribute("aria-pressed",snOn);snB.setAttribute("aria-label",snOn?"Turn sound effects off":"Turn sound effects on")}
+snUI();
+snB.addEventListener("click",function(e){e.stopPropagation();snOn=!snOn;try{localStorage.setItem("snd",snOn?"1":"0")}catch(x){}snUI();snBlip(660,880)});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a,button,summary");if(!t||t===snB)return;if(t.hasAttribute("data-cs")||t.hasAttribute("data-z"))snBlip(520,780);else if(t.closest("nav"))snBlip(660);else snBlip(440)});
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var o=b.textContent,t=b.dataset.copy,say=function(s){b.textContent=s;setTimeout(function(){b.textContent=o},1500)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say("Copied!")},function(){say("Copy by hand")});else say("Copy by hand")})});
+var muOn=true,muC=null,muG=null,muT=null,muS=0,muN=0;try{muOn=localStorage.getItem("mus")!=="0"}catch(e){}
+var muCH=[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59]],muA=[[76,0,79,0,76,74,72,0],[72,0,76,0,74,72,69,0],[69,0,72,0,74,72,69,0],[74,0,79,0,76,74,72,0]],muB=[[79,0,76,0,74,76,72,0],[76,0,72,0,69,72,74,0],[72,0,69,0,72,74,76,0],[74,0,71,0,67,71,74,0]],muD=60/78/2;
+function muF(m){return 440*Math.pow(2,(m-69)/12)}
+function muNote(m,t,len,type,vol){var o=muC.createOscillator(),g=muC.createGain();o.type=type;o.frequency.value=muF(m);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(muG);o.start(t);o.stop(t+len+.05)}
+function muStep(i,t){var bar=Math.floor(i/8)%4,s=i%8,sec=Math.floor(i/32)%2,ch=muCH[bar],mel=(sec?muB:muA)[bar][s];
+if(mel)muNote(mel,t,muD*2.2,"triangle",.11);muNote(ch[1+[0,1,2,1,2,1,2,1][s]%3]+12,t,muD*1.1,"square",.012);if(s===0||s===4)muNote(ch[0]-12,t,muD*3.5,"triangle",.13)}
+function muSched(){while(muN<muC.currentTime+.4){muStep(muS%64,muN);muN+=muD;muS++}}
+function muStart(){if(!muOn)return;try{if(!muC){muC=new (window.AudioContext||window.webkitAudioContext)();muG=muC.createGain();muG.gain.value=.5;muG.connect(muC.destination);muN=muC.currentTime+.1}
+muC.resume();if(!muT)muT=setInterval(muSched,120)}catch(e){}}
+function muStop(){try{if(muC)muC.suspend()}catch(e){}}
+var muB2=document.getElementById("mus");
+function muUI(){muB2.textContent="🎵 "+(muOn?"On":"Off");muB2.setAttribute("aria-pressed",muOn);muB2.setAttribute("aria-label",muOn?"Turn music off":"Turn music on")}
+muUI();
+muB2.addEventListener("click",function(e){e.stopPropagation();muOn=!muOn;try{localStorage.setItem("mus",muOn?"1":"0")}catch(x){}muUI();if(muOn)muStart();else muStop()});
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){if(muOn&&(!muC||muC.state!=="running"))muStart()})});
+document.addEventListener("visibilitychange",function(){if(document.hidden)muStop();else if(muOn&&muC)muStart()});
+var lv=document.getElementById("lv");if(lv){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!snRed){var p=lv.play();if(p&&p.catch)p.catch(function(){})}else lv.pause()},{threshold:.4}).observe(lv);lv.addEventListener("click",function(){lv.paused?lv.play():lv.pause()})}
+var lb=document.getElementById("lb");
+document.querySelectorAll("[data-z]").forEach(function(b){b.addEventListener("click",function(){var i=b.querySelector("img");lb.querySelector("img").src=i.src;lb.querySelector("img").alt=i.alt;lb.classList.add("on")})});
+lb.addEventListener("click",function(){lb.classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
+var seen=false;try{seen=sessionStorage.getItem("boot")==="1"}catch(e){}
+if(!seen){var b=document.getElementById("boot"),done=false;b.classList.add("on");
+function end(){if(done)return;done=true;b.classList.remove("on");try{sessionStorage.setItem("boot","1")}catch(e){}}
+b.addEventListener("click",end);document.addEventListener("keydown",end);setTimeout(end,6000)}
+})();
+</script>
+</body>
+</html>
